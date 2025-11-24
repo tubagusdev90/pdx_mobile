@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/approve.dart';
-
+import '../widgets/icontext.dart';
+import 'styles/colors.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -10,6 +11,7 @@ class Dashboard extends StatefulWidget {
 }
 
 class _DashboardState extends State<Dashboard> {
+   int _currentIndex = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -27,6 +29,46 @@ class _DashboardState extends State<Dashboard> {
               ),
               ),
               SizedBox(height: 20),
+              
+              Container(
+                height: 100,
+                decoration: BoxDecoration(
+                  color: Colors.blue[50],
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: 
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: EdgeInsetsGeometry.all(16),
+                        child: Column(
+                          children: [
+                            IconText(icon: Icons.airplane_ticket_rounded, text: "Used"),
+                            Text('6',
+                            style: TextStyle(fontSize: 30,color: poscoLightBlue),)
+
+                          ],
+                        ),
+                      ),
+                      SizedBox(width: 20, child: VerticalDivider(color: Colors.grey, thickness: 1.0, indent: 10, endIndent: 10,)),
+                      Padding(
+                        padding: EdgeInsetsGeometry.all(16),
+                        child: Column(
+                          //crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            IconText(icon: Icons.calendar_month_rounded, text: "Remains"),
+                            Text('7',
+                            style: TextStyle(fontSize: 30, color:poscoLightBlue ),)
+
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 20,),
               Container(
                 height: 100,
                 decoration: BoxDecoration(
@@ -48,156 +90,7 @@ class _DashboardState extends State<Dashboard> {
                   ),
                 ),
                 SizedBox(height: 10),
-                SizedBox(height: 40,
-                child: Row(
-                  children: [
-                   
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: ElevatedButton.icon(
-                          onPressed: () {},
-                          icon: const Icon(Icons.print_rounded, color: Colors.white),
-                          label: const Text(
-                            'Print',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue[900],
-                            minimumSize: const Size(150, 30),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-
-              ),
-              SizedBox(height: 20,),
-              SizedBox(
-                height: 80,
-                child: Row(
-                  spacing: 10,
-                  children: [
-                    
-                    Expanded(
-                      child:
-                        Column(
-                          children: [
-                            Container(
-                              alignment: Alignment.center,
-                              width: 100,
-                              height: 80,
-                                
-                              child: Column(
-                                children: [
-                                  IconButton(
-                                    onPressed: () {},
-                                    icon: const Icon(
-                                      Icons.add_circle,
-                                      color: Colors.amber,// warna ikon amber
-                                      size: 40,
-                                    ),
-                                  ),
-                                  SizedBox(height: 4,),
-                                  Text("Create New",
-                                    style: TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.blue[700],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            
-                          ],
-                        )
-                      ),
-                    Expanded(
-                      child:
-                        Column(
-                          children: [
-                            Container(
-                              alignment: Alignment.center,
-                              width: 200,
-                              height: 80,
-                              decoration: 
-                                BoxDecoration(
-                                  color: Colors.blue[200],
-                                  borderRadius: BorderRadius.all(Radius.circular(10))
-                                ),
-                              child: Column(
-                                children: [
-                                  Text("4",
-                                    style: TextStyle(
-                                      fontSize: 36,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.blue[700],
-                                    ),
-                                  ),
-                                  
-                                  SizedBox(height: 4,),
-                                  Text("Total Used",
-                                    style: TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.blue[700],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        )
-                      ),
-                      Expanded(
-                      child:
-                        Column(
-                          children: [
-                            Container(
-                              alignment: Alignment.center,
-                              width: 200,
-                              height: 80,
-                              decoration: 
-                                BoxDecoration(
-                                  color: Colors.blue[200],
-                                  borderRadius: BorderRadius.all(Radius.circular(10))
-                                ),
-                              child: Column(
-                                children: [
-                                  Text("9",
-                                    style: TextStyle(
-                                      fontSize: 36,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.blue[700],
-                                    ),
-                                  ),
-                                  
-                                  SizedBox(height: 4,),
-                                  Text("Total Remain",
-                                    style: TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.blue[700],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        )
-                      )
-                  ],
-                ),
-              ),
+                
               SizedBox(height: 20),
               Container(
                 height: 100,
@@ -232,6 +125,85 @@ class _DashboardState extends State<Dashboard> {
               ),
             ],
           ),
+          
+        ),
+        
+      ),
+      bottomNavigationBar: SizedBox(
+        height: 70,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            // Bar dasar
+            Positioned.fill(
+              child: Container(
+                color: poscoBlue,
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // menu kiri
+                    IconButton(
+                      icon: Icon(
+                        Icons.home,
+                        size: 28,
+                        color: _currentIndex == 0 ? poscoLightBlue : poscoLightGray,
+                      ),
+                      onPressed: () {
+                        setState(() => _currentIndex = 0);
+                      },
+                    ),
+                    const SizedBox(width: 60), // space untuk tombol bulat tengah
+                    // menu kanan
+                    IconButton(
+                      icon: Icon(
+                        Icons.person,
+                        size: 28,
+                        color: _currentIndex == 0 ? poscoLightBlue : poscoLightGray,
+                      ),
+                      onPressed: () {
+                        setState(() => _currentIndex = 2);
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            // Tombol bulat melayang di tengah
+            Positioned(
+              top: -20, // negatif = naik ke atas bar (efek melayang)
+              left: 0,
+              right: 0,
+              child: Center(
+                child: GestureDetector(
+                  onTap: () {
+                    setState(() => _currentIndex = 1);
+                  },
+                  child: Container(
+                    width: 56,
+                    height: 56,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      color: poscoOrange,
+                      boxShadow: [
+                        BoxShadow(
+                          blurRadius: 8,
+                          spreadRadius: 1,
+                          offset: const Offset(0, 4),
+                          color: Colors.black.withOpacity(0.2),
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.add,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
